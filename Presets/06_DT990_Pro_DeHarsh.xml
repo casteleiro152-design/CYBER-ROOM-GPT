@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PARAMETERS>
+  <PARAM id="profile" value="5"/>
+  <PARAM id="mix" value="100.0"/>
+  <PARAM id="bassTilt" value="0.0"/>
+  <PARAM id="midDip" value="0.0"/>
+  <PARAM id="airTilt" value="-1.5"/>
+  <PARAM id="outputGain" value="0.0"/>
+  <PARAM id="safeHeadroom" value="1"/>
+  <PARAM id="linearPhase" value="0"/>
+  <PARAM id="crossfeed" value="1"/>
+  <PARAM id="mono" value="0"/>
+  <PARAM id="swapLR" value="0"/>
+  <PARAM id="bypass" value="0"/>
+  <PARAM id="translation" value="0"/>
+</PARAMETERS>

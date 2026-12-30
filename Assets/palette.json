@@ -1,0 +1,16 @@
+{
+  "theme": "80s Binary Purple & Electric Blue",
+  "background_dark": "#0A0614",
+  "panel_bg": "#130B24",
+  "panel_border": "#2A1B4E",
+  "purple_primary": "#9D4EDD",
+  "purple_glow": "#C77DFF",
+  "blue_binary": "#00B4D8",
+  "blue_electric": "#0077FF",
+  "cyan_accent": "#00F5FF",
+  "text_primary": "#F0EBFF",
+  "text_muted": "#8A7CA8",
+  "meter_green": "#00F5A0",
+  "meter_amber": "#FFB703",
+  "meter_clip": "#FF2A6D"
+}
