@@ -1,0 +1,46 @@
+name: Build CYBER ROOM
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Configure
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build plugin and measurement app
+        run: cmake --build build --config Release --target CyberRoomRef_VST3 CyberRoomMeasure
+
+      - name: Package outputs
+        shell: pwsh
+        run: |
+          $plugin = Get-ChildItem -Path build -Directory -Filter 'CyberRoomRef.vst3' -Recurse | Select-Object -First 1
+          if (-not $plugin) { throw 'CyberRoomRef.vst3 bundle was not produced.' }
+
+          $measureApp = Get-ChildItem -Path build -File -Filter 'CyberRoomMeasure.exe' -Recurse | Select-Object -First 1
+          if (-not $measureApp) { throw 'CyberRoomMeasure.exe was not produced.' }
+
+          New-Item -ItemType Directory -Path package -Force | Out-Null
+          Copy-Item -LiteralPath $plugin.FullName -Destination package -Recurse -Force
+          Copy-Item -LiteralPath $measureApp.FullName -Destination package -Force
+          Compress-Archive -Path package\* -DestinationPath CYBER_ROOM_REF-Windows-x64.zip -Force
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CYBER_ROOM_REF-Windows-x64
+          path: CYBER_ROOM_REF-Windows-x64.zip
+          if-no-files-found: error
